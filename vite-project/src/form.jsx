@@ -6,9 +6,6 @@ export default function Form(){
         userName:"",
         password:""
     })
-    // let changeName=(e)=>{
-    //     setFullName(e.target.value)
-    // }
     let handleinputChange=(event)=>{
         setFormData((currData)=>{
             return{...currData,[event.target.name]:event.target.value}

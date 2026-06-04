@@ -4,22 +4,53 @@ export default function CommentForm(){
     let [formData,setFormData]=useState({
         username:"",
         remarks:"",
-        rating:5
-    })
+        rating:""
+    });
+    let handleInputChange=(event)=>{
+        setFormData((currData)=>{
+            return {...currData,[event.target.name]:event.target.value}
+        })
+    }
+    let handleSubmit=(event)=>{
+        event.preventDefault();
+        console.log(formData);
+        setFormData({
+            username:"",
+            remarks:"",
+            rating:""
+        })
+    }
     return(
         <div>
             <h3>Leave a comment</h3>
-            <form action="">
+            <form onSubmit={handleSubmit}>
                 <label htmlFor="username">username</label>
-                <input placeholder="username" type="text" name="" id="username" value={formData.username}/>
+                <input 
+                    onChange={handleInputChange} 
+                    placeholder="username" 
+                    type="text" 
+                    name="username" 
+                    id="username" 
+                    value={formData.username}/>
                 <br />
                 <br />
-                <label htmlFor="textarea">textarea</label>
-                <textarea name="" id="textarea" value={formData.remarks}>Remarks</textarea>
+                <label htmlFor="remarks">textarea</label>
+                <textarea 
+                    onChange={handleInputChange} 
+                    placeholder="Add few Remarks" 
+                    name="remarks" 
+                    id="remarks" 
+                    value={formData.remarks}></textarea>
                 <br />
                 <br />
-                <label htmlFor="rating">rating</label>
-                <input placeholder="rating" type="number" name="rating" id="rating" value={formData.rating} min={1} max={5}/>
+                <label htmlFor="rating">Rating</label>
+                <input 
+                    onChange={handleInputChange} 
+                    placeholder="rating" 
+                    type="number" 
+                    name="rating" 
+                    id="rating" 
+                    value={formData.rating} min={1} max={5}/>
                 <br />
                 <button>Submit</button>
             </form>
