@@ -2,19 +2,29 @@ import { useState } from "react"
 
 export default function Form(){
     let [formData,setFormData]=useState({
-        fullName:"Mohammad",
-        userName:"@mohammad",
-        password:"@1234HU"
+        fullName:"",
+        userName:"",
+        password:""
     })
     // let changeName=(e)=>{
     //     setFullName(e.target.value)
     // }
     let handleinputChange=(event)=>{
-        console.log(event.target.name);
-        console.log(event.target.value);
+        setFormData((currData)=>{
+            return{...currData,[event.target.name]:event.target.value}
+        })
+    }
+    let handleSubmit=(event)=>{
+        event.preventDefault();
+        console.log(formData);
+        setFormData({
+            fullName:"",
+            userName:"",
+            password:""
+        })
     }
     return(
-        <form action="">
+        <form onSubmit={handleSubmit}>
             <label htmlFor="fullName">Full Name</label>
             <input 
                 placeholder="Enter your Full name" 
