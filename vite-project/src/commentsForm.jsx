@@ -1,10 +1,10 @@
 import { useState } from "react"
 
-export default function CommentForm(){
+export default function CommentsForm({addNewComment}){
     let [formData,setFormData]=useState({
         username:"",
         remarks:"",
-        rating:""
+        rating:0
     });
     let handleInputChange=(event)=>{
         setFormData((currData)=>{
@@ -14,15 +14,17 @@ export default function CommentForm(){
     let handleSubmit=(event)=>{
         event.preventDefault();
         console.log(formData);
+        addNewComment(formData)
         setFormData({
             username:"",
             remarks:"",
-            rating:""
+            rating:0
         })
     }
     return(
         <div>
             <h3>Leave a comment</h3>
+            <hr />
             <form onSubmit={handleSubmit}>
                 <label htmlFor="username">username</label>
                 <input 
@@ -46,7 +48,7 @@ export default function CommentForm(){
                 <label htmlFor="rating">Rating</label>
                 <input 
                     onChange={handleInputChange} 
-                    placeholder="rating" 
+                    placeholder="" 
                     type="number" 
                     name="rating" 
                     id="rating" 

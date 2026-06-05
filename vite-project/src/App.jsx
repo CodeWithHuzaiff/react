@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import Form from './form'
-import CommentForm from './comments'
+import CommentForm from './commentsForm'
+import CommentView from './commentsView'
 import './App.css'
 
 function App() {
@@ -11,7 +9,7 @@ function App() {
 
   return (
     <>
-      <CommentForm/>
+      <CommentView/>
     </>
   )
 }
