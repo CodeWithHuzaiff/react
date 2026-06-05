@@ -23,6 +23,7 @@ export default function CommentView(){
                         <span>Remarks : {comment.remarks}</span>
                         <br />
                         <span>Rating : {comment.rating}</span>
+                        <hr />
                     </div>
                 ))}
                 <CommentsForm addNewComment={addNewComment}/>
